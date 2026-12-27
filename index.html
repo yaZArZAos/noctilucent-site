@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,40 +9,41 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#09090b;--panel:#111115;--line:#292930;--muted:#92929d;--text:#f1f0f3;--red:#a12c43;--rose:#c58da3;--silver:#b9bac4}
+:root{--bg:#09090b;--panel:#111115;--line:#292930;--muted:#92929d;--text:#f1f0f3;--red:#a12c43;--rose:#c58da3}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif}
 a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
 header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
 .brand{font-size:15px;font-weight:800;letter-spacing:.28em}.nav{display:flex;gap:28px;color:#b8b7c0;font:11px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
-.hero{min-height:390px;display:grid;grid-template-columns:1fr .8fr;align-items:center;gap:55px;padding:70px 0 55px}
+.hero{min-height:360px;display:grid;grid-template-columns:1fr .8fr;align-items:center;gap:55px;padding:64px 0 48px}
 .kicker,.eyebrow,.micro{font:10px 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
 h1{font-size:clamp(54px,8vw,100px);line-height:.88;letter-spacing:-.075em;margin:22px 0}h1 span{color:#8e8d98}
 .hero p{max-width:520px;color:#aaa9b3;line-height:1.8;font-size:14px}
-.hero-art{height:260px;position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 50%,#29232b 0,#111116 42%,#09090b 75%)}
-.orbit{position:absolute;width:210px;height:210px;border:1px solid #77717d;border-radius:50%;transform:rotate(-28deg) scaleX(1.45)}.orbit.two{width:160px;height:250px;transform:rotate(55deg) scaleX(.8);border-color:#9f263c}.core{width:60px;height:60px;border:1px solid #c0b9c5;border-radius:50%;box-shadow:0 0 55px #9f263c88,inset 0 0 24px #9f263c55}
+.hero-art{height:240px;position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 50%,#29232b 0,#111116 42%,#09090b 75%)}
+.orbit{position:absolute;width:200px;height:200px;border:1px solid #77717d;border-radius:50%;transform:rotate(-28deg) scaleX(1.45)}.orbit.two{width:150px;height:240px;transform:rotate(55deg) scaleX(.8);border-color:#9f263c}.core{width:58px;height:58px;border:1px solid #c0b9c5;border-radius:50%;box-shadow:0 0 55px #9f263c88,inset 0 0 24px #9f263c55}
 .hero-note{position:absolute;bottom:16px;left:18px;color:#8f8e98;font:9px 'DM Mono',monospace;letter-spacing:.13em}
 .section-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);padding-bottom:18px;margin:12px 0 28px}
 h2{font-size:clamp(30px,5vw,58px);letter-spacing:-.065em;margin:0}.section-head p{font:10px 'DM Mono',monospace;color:var(--muted);letter-spacing:.13em}
-.objects{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-bottom:100px}
-.side-stack{display:grid;grid-template-rows:1fr 1fr;gap:18px}
-.object{position:relative;min-height:280px;background:#111115;border:1px solid var(--line);overflow:hidden;isolation:isolate;transition:border-color .2s,transform .2s}
-.object:hover{border-color:#77717d;transform:translateY(-2px)}
-.object.feature{min-height:570px}.object.small{min-height:276px}
-.object-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#292831,#101014 68%);z-index:-2}
-.object:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,#09090be8 100%);z-index:-1}
-.meta{position:absolute;right:20px;top:20px;text-align:right;color:#9c9aa5;font:9px/1.8 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
-.info{position:absolute;left:25px;right:25px;bottom:24px}.info .eyebrow{margin-bottom:10px}.info h3{font-size:clamp(23px,3vw,34px);letter-spacing:-.05em;margin:0 0 7px}.info p{font-size:12px;color:#b0afb8;line-height:1.6;margin:0;max-width:470px}
-.small .info{left:22px;bottom:20px}.small .info h3{font-size:25px}.small .info p{max-width:340px}
-.figure{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:240px;height:310px;filter:drop-shadow(0 22px 24px #000b)}
-.small .figure{top:43%;width:180px;height:220px}
-.jeans-svg{width:100%;height:100%;overflow:visible}
-.figure-label{position:absolute;left:22px;top:20px;color:#aaa8b3;font:9px 'DM Mono',monospace;letter-spacing:.15em}
-.details{border-top:1px solid #37343c;margin-top:18px;padding-top:13px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.detail b{display:block;color:#e3e0e7;font:9px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}.detail span{font-size:11px;color:#a6a4af;line-height:1.5}
-.archive-note{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:48px 0;margin-bottom:70px;display:grid;grid-template-columns:.7fr 1.3fr;gap:35px}
-.archive-note h2{max-width:340px;font-size:clamp(26px,4vw,42px)}.archive-note p{margin:0;color:#aaa9b3;line-height:1.9;font-size:13px;max-width:650px}
+.grid{display:grid;grid-template-columns:1.12fr .88fr;gap:18px;margin-bottom:90px}
+.card{background:var(--panel);border:1px solid var(--line);overflow:hidden;min-width:0}
+.card-image{background:#101014;display:block;overflow:hidden}
+.card-image img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .5s}
+.card-image:hover img{transform:scale(1.015)}
+.primary .card-image{aspect-ratio:1/1.05}
+.secondary .card-image{aspect-ratio:1/1.08}
+.card-body{padding:24px}
+.card-top{display:flex;justify-content:space-between;gap:15px;align-items:start}
+.card h3{font-size:clamp(22px,3vw,31px);letter-spacing:-.05em;margin:0 0 7px}
+.num{font:10px 'DM Mono',monospace;color:#9998a3;letter-spacing:.12em}
+.card p{color:#aaa9b3;font-size:13px;line-height:1.75;margin:13px 0 18px}
+.specs{display:flex;flex-wrap:wrap;gap:7px}.specs span{border:1px solid #34343d;padding:7px 9px;color:#b9b8c2;font:9px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.status{margin-top:19px;color:#b9b8c2;font:10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.side{display:flex;flex-direction:column;gap:18px}
+.note{border:1px solid var(--line);padding:24px;background:linear-gradient(135deg,#17151b,#0d0d10)}
+.note h3{font-size:22px;margin:8px 0}.note p{font-size:12px;line-height:1.75;color:#aaa9b3;margin:0}
+.archive{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:48px 0;margin-bottom:70px;display:grid;grid-template-columns:.7fr 1.3fr;gap:35px}
+.archive h2{max-width:340px;font-size:clamp(26px,4vw,42px)}.archive p{margin:0;color:#aaa9b3;line-height:1.9;font-size:13px;max-width:650px}
 footer{padding:25px 0 38px;display:flex;justify-content:space-between;color:#777681;font:10px 'DM Mono',monospace;letter-spacing:.12em}
-@media(max-width:700px){.wrap{width:min(100% - 30px,560px)}.nav{gap:13px;font-size:9px}.hero{grid-template-columns:1fr;padding:55px 0 42px;gap:25px}.hero-art{height:220px}.objects{grid-template-columns:1fr}.object.feature{min-height:500px}.side-stack{grid-template-rows:auto}.object.small{min-height:310px}.small .figure{top:42%;width:185px;height:220px}.archive-note{grid-template-columns:1fr;gap:16px}.details{grid-template-columns:1fr 1fr}footer{gap:15px;flex-direction:column}}
+@media(max-width:760px){.wrap{width:min(100% - 30px,560px)}.nav{gap:13px;font-size:9px}.hero{grid-template-columns:1fr;padding:50px 0 38px;gap:25px}.hero-art{height:210px}.grid{grid-template-columns:1fr}.primary .card-image{aspect-ratio:1/1}.secondary .card-image{aspect-ratio:1/1.05}.archive{grid-template-columns:1fr;gap:16px}footer{gap:15px;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -50,59 +51,30 @@ footer{padding:25px 0 38px;display:flex;justify-content:space-between;color:#777
 <header><a class="brand" href="#">NOCTILUCENT</a><nav class="nav"><a href="#objects">Objects</a><a href="#archive">Archive</a></nav></header>
 <main>
 <section class="hero">
-<div><div class="kicker">Independent fashion archive / 001—004</div><h1>WEAR THE<br><span>UNKNOWN.</span></h1><p>Наука объясняет Вселенную. Одежда помогает выразить собственную. NOCTILUCENT — личный архив экспериментов с денимом, формой, фактурой и индивидуальностью.</p></div>
+<div><div class="kicker">Independent fashion archive / 001—005</div><h1>WEAR THE<br><span>UNKNOWN.</span></h1><p>Наука объясняет Вселенную. Одежда помогает выразить собственную. NOCTILUCENT — личный архив экспериментов с денимом, формой, фактурой и индивидуальностью.</p></div>
 <div class="hero-art"><div class="orbit"></div><div class="orbit two"></div><div class="core"></div><div class="hero-note">SIGNAL / FORM / IDENTITY</div></div>
 </section>
 <section id="objects">
 <div class="section-head"><div><div class="eyebrow">The current lineup</div><h2>THE OBJECTS</h2></div><p>PERSONAL DESIGN ARCHIVE · 2026</p></div>
-<div class="objects">
-<article class="object feature">
-<div class="object-bg"></div><div class="figure-label">TECHNICAL STUDY / FRONT VIEW</div><div class="meta">OBJECT 001<br>BLACK / OXBLOOD<br>RECONSTRUCTED DENIM</div>
-<div class="figure">
-<svg class="jeans-svg" viewBox="0 0 240 310" role="img" aria-label="Технический эскиз джинсов RED VEIN">
-<defs><linearGradient id="blackdenim" x1="0" x2="1"><stop stop-color="#09090c"/><stop offset=".48" stop-color="#29282f"/><stop offset="1" stop-color="#101014"/></linearGradient><linearGradient id="redpanel"><stop stop-color="#5c1729"/><stop offset=".5" stop-color="#a12c43"/><stop offset="1" stop-color="#641a2d"/></linearGradient></defs>
-<path d="M56 42 L184 42 L177 91 L169 292 L124 292 L119 139 L112 292 L67 292 L61 91Z" fill="url(#blackdenim)" stroke="#494650" stroke-width="1.2"/>
-<path d="M56 42 L184 42 L177 91 L61 91Z" fill="#17161c" stroke="#55515c"/>
-<path d="M121 91 L119 292 L112 292 L116 91Z" fill="url(#redpanel)" opacity=".95"/>
-<path d="M61 91 L112 91 L105 292 L67 292Z" fill="url(#blackdenim)" stroke="#3b3942"/>
-<path d="M124 91 L177 91 L169 292 L124 292Z" fill="url(#blackdenim)" stroke="#3b3942"/>
-<path d="M61 91 L177 91 M120 43 L120 91" stroke="#77717c" stroke-width="1"/>
-<path d="M74 139 L108 132 L107 151 L72 158Z M133 190 L166 183 L165 202 L132 209Z" fill="#0b0b0e" stroke="#8d8792" stroke-width="1"/>
-<path d="M78 144 L103 139 M137 195 L161 190" stroke="#c4bdc6" stroke-dasharray="3 3"/>
-<path d="M70 94 L108 94 M128 94 L169 94" stroke="#a12c43" stroke-width="2"/>
-<path d="M72 292 L112 292 M124 292 L169 292" stroke="#6e6873" stroke-width="2"/>
-<circle cx="120" cy="69" r="2" fill="#b9bac4"/><path d="M120 72 L120 85" stroke="#b9bac4"/>
-</svg></div>
-<div class="info"><div class="eyebrow">Prototype · 001</div><h3>RED VEIN</h3><p>Distressed denim / Local wax finish / Reworked silhouette</p><div class="details">
-<div class="detail"><b>Palette</b><span>Washed black<br>Deep oxblood<br>Alt: dusty rose</span></div><div class="detail"><b>Construction</b><span>Inset panels<br>Moderate flare</span></div><div class="detail"><b>Signature</b><span>Flap pockets<br>Gunmetal hardware</span></div>
-</div></div></article>
-<div class="side-stack">
-<article class="object small">
-<div class="object-bg" style="background:radial-gradient(ellipse at 52% 42%,#29323b,#101014 70%)"></div><div class="meta">STUDY 002<br>COLD INDIGO / GRAPHITE</div><div class="figure">
-<svg class="jeans-svg" viewBox="0 0 240 310" role="img" aria-label="Технический эскиз джинсов AFTERGLOW">
-<defs><linearGradient id="pinkblack" x1="0" x2="1"><stop stop-color="#0b1016"/><stop offset=".5" stop-color="#35414b"/><stop offset="1" stop-color="#11161b"/></linearGradient></defs>
-<path d="M56 42 L184 42 L177 91 L169 292 L124 292 L119 139 L112 292 L67 292 L61 91Z" fill="url(#pinkblack)" stroke="#65717c"/>
-<path d="M56 42 L184 42 L177 91 L61 91Z" fill="#26313a" stroke="#697782"/>
-<path d="M61 91 L177 91 M120 44 L120 91" stroke="#82909b"/>
-<path d="M72 145 L109 137 L108 157 L70 165Z" fill="#0b0b0e" stroke="#aab9c5"/><path d="M76 149 L104 143" stroke="#c7d4df" stroke-dasharray="3 3"/>
-<path d="M134 190 L167 183 L166 203 L132 210Z" fill="#0b0b0e" stroke="#aab9c5"/><path d="M138 194 L162 189" stroke="#c7d4df" stroke-dasharray="3 3"/>
-<path d="M62 105 L111 105 M127 105 L174 105" stroke="#aab9c5" stroke-width="2"/><path d="M70 292 L112 292 M124 292 L169 292" stroke="#87939e" stroke-width="2"/>
-</svg></div><div class="info"><div class="eyebrow">Color / material study</div><h3>AFTERGLOW</h3><p>Cold indigo / graphite wash / silver seam accents</p></div></article>
-<article class="object small">
-<div class="object-bg" style="background:radial-gradient(ellipse at 52% 42%,#30343b,#101014 70%)"></div><div class="meta">STUDY 003<br>WASH / STRUCTURE</div><div class="figure">
-<svg class="jeans-svg" viewBox="0 0 240 310" role="img" aria-label="Технический эскиз конструктивных джинсов">
-<defs><linearGradient id="graphite" x1="0" x2="1"><stop stop-color="#25242b"/><stop offset=".48" stop-color="#66616a"/><stop offset="1" stop-color="#24232a"/></linearGradient></defs>
-<path d="M56 42 L184 42 L177 91 L169 292 L124 292 L119 139 L112 292 L67 292 L61 91Z" fill="url(#graphite)" stroke="#85808a"/>
-<path d="M56 42 L184 42 L177 91 L61 91Z" fill="#4a4750" stroke="#9b96a0"/>
-<path d="M61 91 L112 91 L105 292 L67 292Z" fill="#35333b" stroke="#8d8792"/><path d="M124 91 L177 91 L169 292 L124 292Z" fill="#55515b" stroke="#a19ba6"/>
-<path d="M61 91 L177 91 M120 43 L120 91 M112 91 L124 292" stroke="#c2bdc7" stroke-width="1"/>
-<path d="M72 143 L108 136 M133 191 L166 184" stroke="#d4cfd8" stroke-width="2" stroke-dasharray="2 3"/>
-<path d="M70 292 L112 292 M124 292 L169 292" stroke="#aaa4af" stroke-width="2"/>
-</svg></div><div class="info"><div class="eyebrow">Material study</div><h3>MATTER / FORM</h3><p>Graphite denim / panel construction / structural seams</p></div></article>
+<div class="grid">
+<article class="card primary">
+<a class="card-image" href="assets/red-vein-design.jpg" target="_blank" rel="noopener"><img src="assets/red-vein-design.jpg" alt="RED VEIN — реальные концепт-листы джинсов с красными акцентами, виды спереди и сзади и детали"></a>
+<div class="card-body"><div class="card-top"><div><div class="eyebrow">Prototype · 001</div><h3>RED VEIN</h3><div class="num">BLACK × OXBLOOD / RECONSTRUCTED DENIM</div></div><div class="num">01</div></div>
+<p>Чёрная и светлая версии с глубокими красными акцентами, дистрессом, контрастной отстрочкой и задними карманами с клапанами. Это основной объект архива: работа с донорским денимом, вставками и реконструкцией силуэта.</p>
+<div class="specs"><span>Oxblood details</span><span>Flap pockets</span><span>Distressed denim</span><span>Contrast seams</span></div><div class="status">Status — design concept / in development</div></div>
+</article>
+<div class="side">
+<article class="card secondary">
+<a class="card-image" href="assets/denim-colorways.jpg" target="_blank" rel="noopener"><img src="assets/denim-colorways.jpg" alt="Пять цветовых сочетаний гранжевых джинсов NOCTILUCENT"></a>
+<div class="card-body"><div class="eyebrow">Colorway archive · 001—005</div><h3>RED VEIN — COLORWAYS</h3>
+<p>Пять направлений палитры: BLACK × RED, LIGHT BLUE × WHITE, DARK BLUE × BEIGE, LIGHT BLUE × BEIGE и BLACK × PINK. На листе показаны перед, спинка и крупные детали карманов и отделки.</p>
+<div class="specs"><span>5 colorways</span><span>Denim studies</span><span>Pocket details</span></div><div class="status">Status — visual reference sheet</div></div>
+</article>
+<div class="note"><div class="eyebrow">Design direction</div><h3>Details make the object.</h3><p>Клапаны задних карманов, выразительная отстрочка, красные акценты под разрывами и металлическая фурнитура — ключевые элементы визуального языка NOCTILUCENT.</p></div>
 </div>
 </div>
 </section>
-<section class="archive-note" id="archive"><div><div class="eyebrow">Archive / philosophy</div><h2>SCIENCE × FASHION × IDENTITY</h2></div><p>Каждая модель — эксперимент с материалом, силуэтом или конструкцией. Научные образы NOCTILUCENT — не декор ради декора: орбиты, спектры и геометрия становятся отправной точкой для собственного визуального языка.<br><br><span style="font-family:'DM Mono',monospace;color:#c5c3cd">WEAR THE UNKNOWN.</span></p></section>
+<section class="archive" id="archive"><div><div class="eyebrow">Archive / philosophy</div><h2>SCIENCE × FASHION × IDENTITY</h2></div><p>Каждая модель — эксперимент с материалом, силуэтом или конструкцией. Научные образы NOCTILUCENT — не декор ради декора: орбиты, спектры и геометрия становятся отправной точкой для собственного визуального языка.<br><br><span style="font-family:'DM Mono',monospace;color:#c5c3cd">WEAR THE UNKNOWN.</span></p></section>
 </main>
 <footer><span>NOCTILUCENT © 2026</span><span>PERSONAL DESIGN ARCHIVE / WORK IN PROGRESS</span></footer>
 </div>

@@ -1,117 +1,77 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090a0d">
-  <meta name="description" content="NOCTILUCENT — experimental denim shaped by science, space and individuality.">
-  <title>NOCTILUCENT — Wear the Unknown</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-    :root{--bg:#090a0d;--panel:#111319;--ink:#f1f0eb;--muted:#92949d;--red:#a52d3a;--line:#292c34;--silver:#c5c8ce}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,Arial,sans-serif}
-    a{color:inherit;text-decoration:none}.mono{font-family:"DM Mono",monospace;text-transform:uppercase;letter-spacing:.13em}
-    .wrap{width:min(1160px,calc(100% - 44px));margin:auto}
-    header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
-    .brand{font-size:18px;font-weight:800;letter-spacing:.22em}.brand span{color:var(--red)}
-    nav{display:flex;gap:28px;color:var(--muted);font:11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
-    nav a:hover,.textlink:hover{color:#fff}
-    .hero{min-height:690px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:5vw;padding:75px 0 90px}
-    .eyebrow{color:#c47b82;font-size:11px}.hero h1{font-size:clamp(54px,8vw,108px);line-height:.91;letter-spacing:-.075em;margin:24px 0 26px;font-weight:800}
-    .hero h1 span{display:block;color:transparent;-webkit-text-stroke:1px #b8bac2}
-    .intro{max-width:470px;color:#b5b6bd;line-height:1.8;font-size:15px}
-    .actions{display:flex;align-items:center;gap:24px;margin-top:35px}.button{background:var(--ink);color:#090a0d;padding:15px 21px;font:11px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase}.button:hover{background:#d8a1a5}.textlink{font:11px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-    .orbit-art{height:480px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#252a35 0,#11141c 38%,#090a0d 72%)}
-    .orbit-art:before,.orbit-art:after{content:"";position:absolute;width:75%;height:34%;border:1px solid #8e929e;border-radius:50%;transform:rotate(-31deg)}
-    .orbit-art:after{transform:rotate(57deg);width:68%;height:44%;border-color:#6f343e}
-    .core{width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0d7d2,#a54b57 25%,#25161d 66%,#08090c 72%);box-shadow:0 0 65px #a52d3a66,0 0 130px #a52d3a22;z-index:1}
-    .orbit-dot{position:absolute;width:9px;height:9px;background:#d7d9df;border-radius:50%;box-shadow:0 0 18px #fff}
-    .dot1{top:26%;left:25%}.dot2{right:19%;bottom:28%;background:#a52d3a}
-    .art-label{position:absolute;bottom:22px;left:22px;right:22px;display:flex;justify-content:space-between;color:#858995;font-size:9px}
-    .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;color:#a6a8b0;font-size:10px;white-space:nowrap;overflow:hidden}
-    .ticker span{margin-right:38px}.ticker b{color:#b64b56;font-weight:400}
-    section{padding:105px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}
-    h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.06em;margin:12px 0 0}.sub{color:var(--muted);font-size:13px;line-height:1.7;max-width:390px}
-    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.piece{background:var(--panel);min-height:430px;position:relative;overflow:hidden;border:1px solid var(--line)}
-    .piece.large{min-height:570px}.piece-copy{position:absolute;left:26px;bottom:25px;z-index:2}.piece-copy h3{font-size:28px;margin:8px 0}.piece-copy p{color:#a7a9b0;font-size:12px;margin:0}
-    .jean-art{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#34323a,#17191f 53%,#101116 78%)}
-    .jeans{position:relative;width:210px;height:340px;filter:drop-shadow(0 18px 22px #0009)}
-    .leg{position:absolute;top:82px;width:83px;height:250px;background:linear-gradient(90deg,#090a0d,#282a30 45%,#111319);clip-path:polygon(5% 0,95% 0,100% 100%,12% 100%);border-top:2px solid #555}
-    .leg.left{left:16px;transform:rotate(2deg)}.leg.right{right:16px;transform:rotate(-2deg)}
-    .waist{position:absolute;top:42px;left:20px;width:170px;height:64px;background:linear-gradient(#292b31,#111319);clip-path:polygon(0 0,100% 0,93% 100%,7% 100%);border-bottom:2px solid #777}
-    .seam{position:absolute;top:130px;left:103px;height:170px;border-left:1px solid #a63b47;z-index:2}
-    .rip{position:absolute;width:48px;height:12px;background:#08090b;border-top:2px dashed #b3a5a4;transform:rotate(-12deg);z-index:3}
-    .rip.r1{top:178px;left:36px}.rip.r2{top:228px;right:28px;width:38px}
-    .pink .leg{background:linear-gradient(90deg,#090a0d,#29232a 45%,#111319)}.pink .seam{border-color:#d58c9b}.pink .rip{border-color:#d58c9b}
-    .small-stack{display:grid;gap:18px}.small-stack .piece{min-height:276px}
-    .coordinates{position:absolute;top:22px;right:22px;color:#777b86;font:9px "DM Mono",monospace;text-align:right;line-height:1.8}
-    .manifesto{display:grid;grid-template-columns:.7fr 1.3fr;gap:60px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:65px 0}
-    .manifesto blockquote{margin:0;font-size:clamp(28px,4vw,48px);letter-spacing:-.05em;line-height:1.18}.manifesto blockquote em{font-style:normal;color:#b64b56}
-    .manifesto p{color:var(--muted);line-height:1.8;font-size:14px;max-width:500px}
-    .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:45px}.principle{border-top:1px solid #555;padding-top:18px}.principle strong{font:11px "DM Mono",monospace;color:#c47b82}.principle h3{font-size:20px;margin:14px 0 8px}.principle p{font-size:12px;color:var(--muted);line-height:1.7}
-    footer{border-top:1px solid var(--line);padding:30px 0 45px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font:10px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
-    @media(max-width:760px){nav{gap:13px;font-size:9px}.hero{grid-template-columns:1fr;padding:65px 0}.orbit-art{height:350px}.grid,.manifesto{grid-template-columns:1fr}.piece.large{min-height:470px}.small-stack{grid-template-columns:1fr 1fr}.small-stack .piece{min-height:260px}.principles{grid-template-columns:1fr}.section-head{display:block}.sub{margin-top:15px}footer{display:block}footer span{display:block;margin:10px 0}}
-    @media(max-width:420px){.brand{font-size:14px}nav{gap:9px}.small-stack{grid-template-columns:1fr}.small-stack .piece{min-height:260px}.actions{gap:15px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>NOCTILUCENT — Wear the Unknown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090b;--panel:#111115;--line:#292930;--muted:#92929d;--text:#f1f0f3;--red:#9f263c;--pink:#bd8298;--silver:#b9bac4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:15px;font-weight:800;letter-spacing:.28em}.nav{display:flex;gap:28px;color:#b8b7c0;font:11px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.hero{min-height:520px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px;padding:82px 0}
+.kicker,.eyebrow{font:11px 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--pink)}
+h1{font-size:clamp(54px,9vw,112px);line-height:.88;letter-spacing:-.075em;margin:22px 0}h1 span{color:#8e8d98}
+.hero p{max-width:510px;color:#aaa9b3;line-height:1.8;font-size:14px}.hero-art{height:330px;position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 50%,#29232b 0,#111116 42%,#09090b 75%)}
+.orbit{position:absolute;width:260px;height:260px;border:1px solid #77717d;border-radius:50%;transform:rotate(-28deg) scaleX(1.45)}
+.orbit.two{width:190px;height:300px;transform:rotate(55deg) scaleX(.8);border-color:#9f263c}
+.core{width:76px;height:76px;border:1px solid #c0b9c5;border-radius:50%;box-shadow:0 0 55px #9f263c88,inset 0 0 24px #9f263c55}
+.hero-note{position:absolute;bottom:18px;left:20px;color:#8f8e98;font:10px 'DM Mono',monospace;letter-spacing:.13em}
+.section-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);padding-bottom:18px;margin:12px 0 28px}
+h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.05em;margin:0}.section-head p{font:10px 'DM Mono',monospace;color:var(--muted);letter-spacing:.13em}
+.catalog{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:100px}
+.card{background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:border-color .2s,transform .2s}.card:hover{border-color:#77717d;transform:translateY(-3px)}
+.visual{height:280px;position:relative;overflow:hidden;background:#17171d;display:flex;align-items:center;justify-content:center}
+.visual:after{content:"";position:absolute;inset:0;background:linear-gradient(130deg,transparent 35%,#ffffff08 50%,transparent 65%)}
+.jeans{position:relative;width:180px;height:235px;filter:drop-shadow(0 15px 20px #0009)}
+.leg{position:absolute;top:56px;width:62px;height:175px;background:linear-gradient(90deg,#09090b,#25252c 48%,#101014);clip-path:polygon(5% 0,95% 0,100% 100%,0 100%)}
+.leg.left{left:25px;transform:rotate(2deg)}.leg.right{right:25px;transform:rotate(-2deg)}
+.waist{position:absolute;top:28px;left:24px;width:132px;height:55px;background:linear-gradient(#292930,#111116);clip-path:polygon(0 0,100% 0,93% 100%,7% 100%)}
+.red .leg.right:before,.red .leg.left:before{content:"";position:absolute;top:65px;left:0;width:100%;height:34px;background:#85243a;opacity:.9}
+.red .waist:after{content:"";position:absolute;right:13px;top:20px;width:28px;height:24px;border:1px solid #a84257}
+.pink{background:radial-gradient(ellipse at 50% 45%,#3b2732,#17151b 65%)}.pink .leg{background:linear-gradient(90deg,#09090c,#29242b 50%,#111116)}
+.pink .leg.left:after{content:"";position:absolute;top:92px;left:0;width:100%;height:22px;background:#a86f87}
+.pink .waist:after{content:"";position:absolute;left:20px;top:17px;width:34px;height:24px;border:1px solid #bd8298}
+.after{background:radial-gradient(ellipse at 50% 45%,#283039,#11151b 70%)}.after .leg{background:linear-gradient(90deg,#101820,#34404a 50%,#11151b)}
+.after .leg.right:after{content:"";position:absolute;top:85px;left:0;width:100%;height:2px;background:#b9bac4;box-shadow:0 7px #b9bac466,0 14px #b9bac433}
+.after .waist{background:linear-gradient(#39424a,#172029)}
+.mat{background:radial-gradient(ellipse at 50% 45%,#39343b,#121216 70%)}.mat .leg{background:linear-gradient(90deg,#18171c,#55505a 50%,#1a191e)}
+.mat .leg.left:after{content:"";position:absolute;top:72px;left:4px;width:55px;height:2px;background:#c3bec8;transform:rotate(-22deg);box-shadow:0 8px #c3bec866,0 16px #c3bec833}
+.mat .waist{background:linear-gradient(#55505a,#242229)}
+.tag{position:absolute;top:16px;left:18px;font:10px 'DM Mono',monospace;letter-spacing:.14em;color:#d0ced7}
+.card-body{padding:24px}.card-top{display:flex;justify-content:space-between;gap:12px;align-items:start}.card h3{font-size:23px;letter-spacing:-.04em;margin:0 0 7px}.num{font:10px 'DM Mono',monospace;color:#9998a3}
+.card p{color:#a7a6b0;font-size:13px;line-height:1.7;margin:12px 0 18px}.specs{display:flex;flex-wrap:wrap;gap:7px}.specs span{border:1px solid #34343d;padding:7px 9px;color:#b9b8c2;font:9px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.status{margin-top:20px;color:#b9b8c2;font:10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.manifesto{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:62px 0;margin-bottom:70px;display:grid;grid-template-columns:.7fr 1.3fr;gap:35px}
+.manifesto h2{max-width:330px}.manifesto p{margin:0;color:#aaa9b3;line-height:1.9;font-size:14px;max-width:650px}
+footer{padding:25px 0 38px;display:flex;justify-content:space-between;color:#777681;font:10px 'DM Mono',monospace;letter-spacing:.12em}
+@media(max-width:700px){.wrap{width:min(100% - 30px,560px)}.nav{gap:13px;font-size:9px}.hero{grid-template-columns:1fr;padding:60px 0;gap:30px}.hero-art{height:260px}.catalog{grid-template-columns:1fr}.visual{height:260px}.manifesto{grid-template-columns:1fr;gap:18px}footer{gap:15px;flex-direction:column}}
+</style>
 </head>
 <body>
-  <header class="wrap">
-    <a class="brand" href="#">NOCTILUCENT<span>.</span></a>
-    <nav><a href="#collection">Objects</a><a href="#about">Manifesto</a><a href="#principles">Research</a></nav>
-  </header>
-
-  <main>
-    <div class="wrap hero">
-      <div>
-        <div class="eyebrow mono">Independent experimental denim · Est. 2026</div>
-        <h1>WEAR THE <span>UNKNOWN.</span></h1>
-        <p class="intro">Одежда на пересечении науки, космоса и индивидуальности. Мы исследуем форму, фактуру и конструкцию — чтобы создавать вещи, которые не растворяются в толпе.</p>
-        <div class="actions"><a class="button" href="#collection">Explore the objects</a><a class="textlink" href="#about">Our philosophy ↘</a></div>
-      </div>
-      <div class="orbit-art" aria-label="Абстрактная орбитальная композиция">
-        <i class="core"></i><i class="orbit-dot dot1"></i><i class="orbit-dot dot2"></i>
-        <div class="art-label mono"><span>FIG. 001 / ORBITAL STUDY</span><span>51° 30' N — 00° 07' W</span></div>
-      </div>
-    </div>
-
-    <div class="ticker mono"><span>SCIENCE <b>✳</b></span><span>FASHION <b>✳</b></span><span>INDIVIDUALITY <b>✳</b></span><span>SCIENCE <b>✳</b></span><span>FASHION <b>✳</b></span><span>INDIVIDUALITY <b>✳</b></span></div>
-
-    <section class="wrap" id="collection">
-      <div class="section-head"><div><div class="eyebrow mono">01 / Selected experiments</div><h2>THE OBJECTS</h2></div><p class="sub">Первые исследования NOCTILUCENT. Каждая вещь — эксперимент с денимом, износом, деталями и собственной геометрией.</p></div>
-      <div class="grid">
-        <article class="piece large">
-          <div class="jean-art"><div class="jeans"><div class="waist"></div><div class="leg left"></div><div class="leg right"></div><div class="seam"></div><div class="rip r1"></div><div class="rip r2"></div></div></div>
-          <div class="coordinates mono">OBJECT 001<br>BLACK / OXBLOOD<br>RECONSTRUCTED DENIM</div>
-          <div class="piece-copy"><div class="eyebrow mono">Prototype · 001</div><h3>RED VEIN</h3><p>Distressed denim / Local wax finish / Reworked silhouette</p></div>
-        </article>
-        <div class="small-stack">
-          <article class="piece pink">
-            <div class="jean-art"><div class="jeans"><div class="waist"></div><div class="leg left"></div><div class="leg right"></div><div class="seam"></div><div class="rip r1"></div><div class="rip r2"></div></div></div>
-            <div class="coordinates mono">STUDY 002<br>BLACK / DUSTY ROSE</div>
-            <div class="piece-copy"><div class="eyebrow mono">Color study</div><h3>AFTERGLOW</h3><p>In development</p></div>
-          </article>
-          <article class="piece">
-            <div class="jean-art" style="background:radial-gradient(ellipse at 50% 42%,#55535a,#24262d 58%,#101116 80%)"><div class="jeans"><div class="waist" style="background:linear-gradient(#777,#373941)"></div><div class="leg left" style="background:linear-gradient(90deg,#25262b,#77777a 45%,#3b3d43)"></div><div class="leg right" style="background:linear-gradient(90deg,#25262b,#77777a 45%,#3b3d43)"></div><div class="seam" style="border-color:#a52d3a"></div></div></div>
-            <div class="coordinates mono">STUDY 003<br>WASH / STRUCTURE</div>
-            <div class="piece-copy"><div class="eyebrow mono">Material study</div><h3>MATTER / FORM</h3><p>Material research</p></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap" id="about">
-      <div class="manifesto">
-        <div><div class="eyebrow mono">02 / Manifesto</div><h2>BEYOND<br>THE VISIBLE.</h2></div>
-        <div><blockquote>Наука исследует неизвестное.<br>Одежда помогает <em>выразить своё.</em></blockquote><p>NOCTILUCENT существует на стыке экспериментальной моды и научного любопытства. Нас вдохновляют космология, физика, структура материи и люди, которые выбирают собственный путь. Мы не создаём униформу — мы создаём пространство для индивидуальности.</p></div>
-      </div>
-      <div class="principles" id="principles">
-        <div class="principle"><strong>01 / SCIENCE</strong><h3>Question everything.</h3><p>Космос, физика и математика — не декор, а источник идей и визуального языка.</p></div>
-        <div class="principle"><strong>02 / EXPERIMENT</strong><h3>Rework the known.</h3><p>Реконструкция, фактуры, функциональные детали и уважение к материалу.</p></div>
-        <div class="principle"><strong>03 / IDENTITY</strong><h3>Remain singular.</h3><p>Не следовать толпе. Выражать себя через форму, детали и выбор.</p></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="wrap"><span>© 2026 NOCTILUCENT — Independent concept</span><span>WEAR THE UNKNOWN.</span><span>Built for the curious.</span></footer>
-</body>
-</html>
+<div class="wrap">
+<header><a class="brand" href="#">NOCTILUCENT</a><nav class="nav"><a href="#catalog">Catalog</a><a href="#manifesto">Manifesto</a></nav></header>
+<main>
+<section class="hero">
+<div><div class="kicker">Independent fashion project / 001—004</div><h1>WEAR THE<br><span>UNKNOWN.</span></h1><p>Наука объясняет Вселенную. Одежда помогает выразить собственную. NOCTILUCENT — эксперимент с формой, фактурой и индивидуальностью. Не форма ради тренда, а вещи с собственной визуальной системой.</p></div>
+<div class="hero-art"><div class="orbit"></div><div class="orbit two"></div><div class="core"></div><div class="hero-note">SIGNAL / FORM / IDENTITY</div></div>
+</section>
+<section id="catalog">
+<div class="section-head"><div><div class="eyebrow">The current lineup</div><h2>CATALOG / 001—004</h2></div><p>CONCEPT SERIES · WORK IN PROGRESS</p></div>
+<div class="catalog">
+<article class="card"><div class="visual red"><span class="tag">01 / BLACK × RED</span><div class="jeans"><div class="waist"></div><div class="leg left"></div><div class="leg right"></div></div></div><div class="card-body"><div class="card-top"><div><h3>RED VEIN 001</h3><div class="num">DENIM STUDY / 001</div></div><div class="num">01</div></div><p>Чёрная основа, красные деним-вставки и локальные потёртости. Задние карманы с клапанами, gunmetal-фурнитура и точечные waxed-участки. Силуэт — узкая верхняя часть и умеренное расширение книзу.</p><div class="specs"><span>Washed black</span><span>Deep red</span><span>Gunmetal</span><span>Waxed details</span></div><div class="status">Status — development concept</div></div></article>
+<article class="card"><div class="visual pink"><span class="tag">02 / BLACK × DUSTY ROSE</span><div class="jeans"><div class="waist"></div><div class="leg left"></div><div class="leg right"></div></div></div><div class="card-body"><div class="card-top"><div><h3>ROSE STATIC 002</h3><div class="num">COLOR STUDY / 002</div></div><div class="num">02</div></div><p>Чёрный washed denim с пыльно-розовыми деталями и вышивкой. Серебристая фурнитура и контраст между почти монохромной базой и приглушённым розовым акцентом.</p><div class="specs"><span>Washed black</span><span>Dusty rose</span><span>Silver hardware</span><span>Embroidery</span></div><div class="status">Status — colorway concept</div></div></article>
+<article class="card"><div class="visual after"><span class="tag">03 / AFTERGLOW</span><div class="jeans"><div class="waist"></div><div class="leg left"></div><div class="leg right"></div></div></div><div class="card-body"><div class="card-top"><div><h3>AFTERGLOW 003</h3><div class="num">MATERIAL STUDY / 003</div></div><div class="num">03</div></div><p>Исследование холодных оттенков денима, выцветания и металлических акцентов. Более сдержанная модель в линейке — акцент на фактуре, линиях и конструкции.</p><div class="specs"><span>Cold denim</span><span>Faded finish</span><span>Silver details</span></div><div class="status">Status — visual concept</div></div></article>
+<article class="card"><div class="visual mat"><span class="tag">04 / MATTER-FORM</span><div class="jeans"><div class="waist"></div><div class="leg left"></div><div class="leg right"></div></div></div><div class="card-body"><div class="card-top"><div><h3>MATTER-FORM 004</h3><div class="num">STRUCTURE STUDY / 004</div></div><div class="num">04</div></div><p>Эксперимент с геометрией, швами и панелями. Идея серии — сделать конструкцию частью графического языка вещи, не перегружая её декором.</p><div class="specs"><span>Panel construction</span><span>Graphite</span><span>Structural seams</span></div><div class="status">Status — visual concept</div></div></article>
+</div>
+</section>
+<section class="manifesto" id="manifesto"><div><div class="eyebrow">Brand philosophy</div><h2>SCIENCE × FASHION × IDENTITY</h2></div><p>NOCTILUCENT строится на пересечении научного мышления и личного самовыражения. Космос, орбиты, спектры и физические явления — не случайный принт, а источник визуальных идей. Каждая модель начинается с эксперимента: с материалом, силуэтом или конструкцией.<br><br><span style="font-family:'DM Mono',monospace;color:#c5c3cd">WEAR THE UNKNOWN.</span></p></section>
+</main>
+<footer><span>NOCTILUCENT © 2026</span><span>INDEPENDENT DESIGN / CONCEPT CATALOG</span></footer>
+</div>
+</body></html>
